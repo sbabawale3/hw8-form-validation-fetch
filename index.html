@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HW8: Study Group Sign Up</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Study Group Sign Up</h1>
+    <p>Homework 8: Form with Validation and API Fetch. All JavaScript is in <code>script.js</code>.</p>
+
+    <section aria-labelledby="form-heading">
+      <h2 id="form-heading">Join a study group</h2>
+      <p>All fields are required.</p>
+
+      <form id="signup-form" novalidate>
+        <div class="field">
+          <label for="full-name">Full name</label>
+          <input type="text" id="full-name" name="fullName" autocomplete="name" aria-describedby="full-name-error" required>
+          <p class="error" id="full-name-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required>
+          <p class="error" id="email-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number (10 digits)</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="phone-error" required>
+          <p class="error" id="phone-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="day">Best study day</label>
+          <select id="day" name="day" aria-describedby="day-error" required>
+            <option value="">Choose a day</option>
+            <option value="Monday">Monday</option>
+            <option value="Tuesday">Tuesday</option>
+            <option value="Wednesday">Wednesday</option>
+            <option value="Thursday">Thursday</option>
+            <option value="Friday">Friday</option>
+          </select>
+          <p class="error" id="day-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="goal">What do you want to study?</label>
+          <textarea id="goal" name="goal" rows="4" aria-describedby="goal-error" required></textarea>
+          <p class="error" id="goal-error" aria-live="polite"></p>
+        </div>
+
+        <button type="submit">Sign up</button>
+        <p id="form-status" class="form-status" role="status"></p>
+      </form>
+    </section>
+
+    <section aria-labelledby="weather-heading">
+      <h2 id="weather-heading">Check the weather before you go</h2>
+      <p>This button uses fetch() to get the current weather in New York from the free Open-Meteo API.</p>
+      <button type="button" id="weather-button">Get New York weather</button>
+      <p id="weather-result" class="weather-result" role="status">Press the button to load the weather.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
